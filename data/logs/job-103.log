@@ -1,0 +1,4 @@
+step 9001 loss 1.71
+step 9002 loss 7.94
+step 9003 loss nan
+RuntimeError: Loss is NaN, stopping

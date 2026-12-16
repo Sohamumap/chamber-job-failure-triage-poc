@@ -1,0 +1,2 @@
+step 18800 loss 1.902
+[rank 41] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=88213, OpType=ALLREDUCE) ran for 1800023 milliseconds before timing out
