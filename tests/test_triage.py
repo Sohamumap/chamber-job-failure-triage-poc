@@ -5,7 +5,6 @@ def test_oom_needs_human():
     assert r["id"] == "cuda_oom" and r["action"] == "human"
 
 def test_nccl_auto_then_escalate():
-    log = "Watchdog caught collective operation timeout NCCL"
     log = "NCCL Watchdog caught collective operation timeout"
     assert triage(log)["action"] == "auto"
     assert triage(log, attempts=2)["action"] == "human"

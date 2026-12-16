@@ -10,7 +10,7 @@ RULES = [
     {"id": "cuda_oom", "pattern": r"CUDA out of memory|torch\.OutOfMemoryError",
      "cause": "GPU ran out of memory", "fix": "halve micro-batch size and double gradient accumulation (same effective batch)",
      "risk": "medium", "rollback": "restore original micro-batch and accumulation"},
-    {"id": "nccl_timeout", "pattern": r"NCCL.*(timeout|Watchdog caught collective operation timeout)",
+    {"id": "nccl_timeout", "pattern": r"NCCL.*tim(e|ing) ?out|Watchdog caught collective operation timeout",
      "cause": "a collective op timed out, usually one slow or dead rank", "fix": "cordon the slow node and resume from the last checkpoint",
      "risk": "low", "rollback": "uncordon node"},
     {"id": "xid_hw", "pattern": r"Xid (79|48|63|64)|GPU has fallen off the bus|uncorrectable ECC",

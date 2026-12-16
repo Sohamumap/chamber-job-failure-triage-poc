@@ -57,7 +57,8 @@ python3 -m pytest -q     # runs the tests (4 passed)
 
 ```text
 job-101.log  cuda_oom     risk=medium  -> HUMAN  halve micro-batch size and double gradient accumulation (same effective batch)
-job-102.log  unknown      risk=unknown -> HUMAN  page on-call with last 200 log lines
+job-102.log  nccl_timeout risk=low     -> HUMAN  cordon the slow node and resume from the last checkpoint
+            already auto-fixed 2 times, escalating
 job-103.log  nan_loss     risk=high    -> HUMAN  resume from the checkpoint before the spike with learning rate lowered 2x
 job-104.log  xid_hw       risk=low     -> AUTO   drain the node, open a hardware ticket, resume on a healthy node
 job-105.log  dataloader   risk=low     -> AUTO   reduce num_workers by half and raise shm size
